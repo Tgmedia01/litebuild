@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body { margin: 0; background: #EDEAE3; color: #131416; font-family: 'Archivo', Helvetica, Arial, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--sig, #1636C8); }
+  ::selection { background: #131416; color: #EDEAE3; }
+</style>
+</helmet>
+
+<div style="--sig:{{ sig }};background:#EDEAE3;color:#131416;overflow-x:hidden;position:relative">
+
+  <sc-if value="{{ introMounted }}" hint-placeholder-val="{{ true }}">
+    <div style="position:fixed;inset:0;z-index:200;background:#131416;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:transform 1000ms cubic-bezier(.76,0,.24,1);transform:{{ introTransform }}">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:20px">
+        <div style="font-size:clamp(34px,5.5vw,74px);font-weight:600;letter-spacing:-.045em;color:#EDEAE3;line-height:1">LITE BUILD</div>
+        <div style="width:64px;height:2px;background:var(--sig,#1636C8)"></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <header style="position:fixed;top:0;left:0;right:0;z-index:100;padding:22px clamp(20px,4vw,64px);display:flex;align-items:center;justify-content:space-between;gap:24px;mix-blend-mode:normal;transition:color 400ms ease,background 400ms ease;color:{{ navColor }};background:{{ navBg }};backdrop-filter:blur(8px);border-bottom:1px solid {{ navRule }}">
+    <a href="#top" style="display:flex;align-items:baseline;gap:10px;flex:0 0 auto">
+      <span style="font-size:16px;font-weight:600;letter-spacing:-.02em">LITE BUILD</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.16em;opacity:.55">LTD</span>
+    </a>
+    <nav style="display:{{ navLinksDisplay }};align-items:center;gap:clamp(18px,2.6vw,40px);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:14px;flex:0 0 auto">
+      <a href="https://literesponse.co.uk/" target="_blank" rel="noopener" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;border:1px solid var(--sig,#1636C8);color:var(--sig,#1636C8);display:flex;align-items:center;gap:8px;transition:background 250ms ease,color 250ms ease" style-hover="background:var(--sig,#1636C8);color:#EDEAE3">Lite Response <span style="font-size:12px">&#8599;</span></a>
+      <button type="button" onClick="{{ toggleMenu }}" style="display:{{ menuBtnDisplay }};background:none;border:1px solid currentColor;color:inherit;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:11px 14px;cursor:pointer">Menu</button>
+    </div>
+  </header>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:150;background:#131416;color:#EDEAE3;display:flex;flex-direction:column;justify-content:space-between;padding:26px clamp(20px,5vw,48px) 40px">
+      <div style="display:flex;justify-content:flex-end">
+        <button type="button" onClick="{{ toggleMenu }}" style="background:none;border:1px solid #3A3B3F;color:#EDEAE3;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:11px 14px;cursor:pointer">Close</button>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:6px">
+        <a href="#work" onClick="{{ toggleMenu }}" style="font-size:13vw;font-weight:600;letter-spacing:-.045em;line-height:1.02">WORK</a>
+        <a href="#services" onClick="{{ toggleMenu }}" style="font-size:13vw;font-weight:600;letter-spacing:-.045em;line-height:1.02">SERVICES</a>
+        <a href="#about" onClick="{{ toggleMenu }}" style="font-size:13vw;font-weight:600;letter-spacing:-.045em;line-height:1.02">ABOUT</a>
+        <a href="#contact" onClick="{{ toggleMenu }}" style="font-size:13vw;font-weight:600;letter-spacing:-.045em;line-height:1.02">CONTACT</a>
+      </nav>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <a href="https://literesponse.co.uk/" target="_blank" rel="noopener" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sig,#1636C8);border-top:1px solid #2C2D31;padding-top:18px;display:block">Lite Response &#8599;</a>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#7C7B75">INFO@LITEBUILD.CO.UK &#183; 07873 866290</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <section id="top" data-tone="dark" data-screen-label="Hero" style="position:relative;min-height:100svh;background:#131416;color:#EDEAE3;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden">
+    <div style="position:absolute;inset:0;background:#1B1C1F;background-image:repeating-linear-gradient(135deg,transparent 0 14px,rgba(237,234,227,.045) 14px 15px)"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,20,22,.5) 0%,rgba(19,20,22,.12) 45%,rgba(19,20,22,.9) 100%)"></div>
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,234,227,.42);line-height:2">
+      Poster frame &#8212; finished interior<br />Replace with 20&#8211;30s of genuine Lite Build footage
+    </div>
+    <div style="position:relative;padding:0 clamp(20px,4vw,64px) clamp(28px,3vw,44px)">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,234,227,.6);margin-bottom:clamp(20px,3vw,36px)">Construction &#183; Refurbishment &#183; Insurance reinstatement</div>
+      <h1 style="margin:0;font-size:clamp(56px,11.4vw,196px);font-weight:600;letter-spacing:-.052em;line-height:.86;text-transform:uppercase;text-wrap:balance">
+        Reinstate.<br />Rebuild.<br /><span style="color:var(--sig,#1636C8)">Resolve.</span>
+      </h1>
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:clamp(28px,4vw,56px);border-top:1px solid rgba(237,234,227,.2);padding-top:22px">
+        <p style="margin:0;max-width:46ch;font-size:clamp(15px,1.15vw,18px);line-height:1.5;letter-spacing:-.01em;color:rgba(237,234,227,.78)">Lite Build is a UK construction and property restoration company. We rebuild what fire, water and storm have taken &#8212; and we finish what others cannot.</p>
+        <a href="#contact" style="display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid rgba(237,234,227,.4);padding-bottom:8px">Start a conversation <span style="font-size:14px">&#8594;</span></a>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,234,227,.4);margin-top:26px">
+        <span>Lite Build Ltd</span>
+        <span>United Kingdom</span>
+        <span>Residential &#183; Commercial &#183; Insurance-led</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(80px,11vw,180px) clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,2.4vw,36px);align-items:start">
+    <div style="grid-column:span 3;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5E5D58;position:sticky;top:120px">01 / Position</div>
+    <div style="grid-column:span 9;min-width:0">
+      <h2 style="margin:0;font-size:clamp(30px,4.35vw,70px);font-weight:500;letter-spacing:-.038em;line-height:1.03;text-wrap:pretty">We are called when a building is in a state it shouldn&#8217;t be in.</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(24px,3vw,56px);margin-top:clamp(36px,4vw,64px);border-top:1px solid #D6D2C9;padding-top:32px">
+        <p style="margin:0;font-size:clamp(15px,1.1vw,17px);line-height:1.55;letter-spacing:-.01em;color:#4A4B4E">Founded by Sam and Chris after stepping into a major renovation another contractor could not complete. One brings electrical and building services &#8212; M&amp;E, fire, security, lighting, mechanical. The other brings insurance reinstatement, from minor repair to the total rebuild of severely damaged property.</p>
+        <p style="margin:0;font-size:clamp(15px,1.1vw,17px);line-height:1.55;letter-spacing:-.01em;color:#4A4B4E">That combination is why insurers, loss adjusters, businesses and homeowners hand us buildings at their worst. We work in two states: the condition we find, and the condition we leave. Everything below is the distance between them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" style="border-top:1px solid #D6D2C9;padding:clamp(56px,6vw,96px) 0 0">
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:20px;padding:0 clamp(20px,4vw,64px) clamp(36px,4vw,64px)">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5E5D58">02 / Capability</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5E5D58">Five disciplines &#183; one delivery team</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(20px,3vw,48px);padding:0 clamp(20px,4vw,64px) clamp(64px,7vw,120px);align-items:start">
+      <div style="border-top:1px solid #D6D2C9;min-width:0">
+        <sc-for list="{{ services }}" as="s" hint-placeholder-count="5">
+          <a href="#contact" onMouseEnter="{{ s.enter }}" style="display:flex;align-items:center;gap:clamp(16px,3vw,48px);border-bottom:1px solid #D6D2C9;padding:clamp(16px,2vw,28px) 4px;color:#131416;transition:color 220ms ease,padding-left 320ms cubic-bezier(.76,0,.24,1)" style-hover="color:var(--sig,#1636C8);padding-left:18px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:#5E5D58;flex:0 0 auto">{{ s.num }}</span>
+            <span style="font-size:clamp(34px,5.6vw,96px);font-weight:600;letter-spacing:-.05em;line-height:.95;text-transform:uppercase;flex:1 1 auto;min-width:0">{{ s.title }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#5E5D58;text-align:right;max-width:20ch;line-height:1.5;flex:0 0 auto">{{ s.note }}</span>
+          </a>
+        </sc-for>
+        <p style="margin:22px 4px 0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5E5D58;line-height:1.7">Drying, thermal fogging, decontamination and specialist cleaning are delivered by <a href="https://literesponse.co.uk/" target="_blank" rel="noopener" style="color:var(--sig,#1636C8);border-bottom:1px solid currentColor">Lite Response &#8599;</a></p>
+      </div>
+      <div style="position:sticky;top:110px;height:460px;overflow:hidden;background:#DED9CF">
+        <div style="transition:transform 700ms cubic-bezier(.76,0,.24,1);transform:{{ svcOffset }}">
+          <sc-for list="{{ services }}" as="s" hint-placeholder-count="5">
+            <div style="height:460px;position:relative;background:#DED9CF;background-image:repeating-linear-gradient(135deg,transparent 0 12px,rgba(19,20,22,.055) 12px 13px);display:flex;align-items:flex-end;padding:20px;border-bottom:1px solid #EDEAE3">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#55544F;line-height:1.6">{{ s.image }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="The Record" style="background:#131416;color:#EDEAE3;padding:clamp(72px,8vw,140px) clamp(20px,4vw,64px)" data-tone="dark">
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:20px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,234,227,.5)">
+      <span>03 / The record</span>
+      <span>Project 001 &#183; Ashford, Kent &#183; Fire reinstatement &#183; &#163;800,000</span>
+    </div>
+    <h2 style="margin:clamp(28px,3.5vw,56px) 0 0;font-size:clamp(38px,7.2vw,124px);font-weight:600;letter-spacing:-.05em;line-height:.92;text-transform:uppercase">Biffa Bins<br />Office &amp; warehouse</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2px;margin-top:clamp(36px,4.5vw,72px)">
+      <figure style="margin:0;display:flex;flex-direction:column;gap:12px">
+        <div style="aspect-ratio:4/3;background:#232428;background-image:repeating-linear-gradient(135deg,transparent 0 12px,rgba(237,234,227,.06) 12px 13px);display:flex;align-items:flex-end;padding:20px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(237,234,227,.45);line-height:1.6">Damage photography required &#8212; same viewpoint as delivered state</span>
+        </div>
+        <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,234,227,.55);display:flex;justify-content:space-between;gap:12px"><span>Condition found</span><span style="color:var(--sig,#1636C8)">Fire</span></figcaption>
+      </figure>
+      <figure style="margin:0;display:flex;flex-direction:column;gap:12px">
+        <div style="aspect-ratio:4/3;background:#DED9CF;background-image:repeating-linear-gradient(135deg,transparent 0 12px,rgba(19,20,22,.06) 12px 13px);display:flex;align-items:flex-end;padding:20px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#55544F;line-height:1.6">Completed office interior &#8212; grid ceilings, decorative finishes</span>
+        </div>
+        <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,234,227,.55);display:flex;justify-content:space-between;gap:12px"><span>Condition delivered</span><span>2024</span></figcaption>
+      </figure>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,3.5vw,64px);margin-top:clamp(44px,5vw,88px);border-top:1px solid rgba(237,234,227,.18);padding-top:clamp(28px,3vw,44px)">
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <p style="margin:0;font-size:clamp(19px,2.1vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1.22;text-wrap:pretty">A fire at a neighbouring tyre yard left only the internal block walls and the brick exterior standing.</p>
+        <p style="margin:0;font-size:clamp(15px,1.1vw,17px);line-height:1.55;letter-spacing:-.01em;color:rgba(237,234,227,.66)">We rebuilt the interiors entirely, then the scope grew to the adjacent warehouse. Working with the client&#8217;s surveyor, we added air conditioning to every room and installed solar panels &#8212; at no additional cost to the client, funded by optimising savings elsewhere in the project. The programme was extremely tight; the team worked seven days a week to hold it.</p>
+      </div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,234,227,.5);margin-bottom:16px">Scope executed</div>
+        <sc-for list="{{ scope }}" as="row" hint-placeholder-count="8">
+          <div style="display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(237,234,227,.14);padding:11px 0;font-size:14px;letter-spacing:-.005em">
+            <span>{{ row.label }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(237,234,227,.45);flex:0 0 auto">{{ row.tag }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="padding:clamp(72px,8vw,130px) clamp(20px,4vw,64px) clamp(64px,7vw,110px)">
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:clamp(32px,3.5vw,56px)">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5E5D58">04 / Index</div>
+      <h2 style="margin:0;font-size:clamp(26px,3.2vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.05">Eleven published projects.<br />&#163;2.1M+ of published value.</h2>
+    </div>
+    <div style="position:relative">
+      <div style="position:absolute;top:0;right:0;width:280px;height:180px;overflow:hidden;pointer-events:none;z-index:4;opacity:{{ projPanelOpacity }};transform:{{ projPanelY }};transition:opacity 320ms ease,transform 520ms cubic-bezier(.76,0,.24,1)">
+        <div style="transition:transform 520ms cubic-bezier(.76,0,.24,1);transform:{{ projImgOffset }}">
+          <sc-for list="{{ projects }}" as="p" hint-placeholder-count="11">
+            <div style="height:180px;background:#DED9CF;background-image:repeating-linear-gradient(135deg,transparent 0 11px,rgba(19,20,22,.06) 11px 12px);display:flex;align-items:flex-end;padding:14px;border:1px solid #EDEAE3">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#55544F;line-height:1.6">{{ p.name }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="border-top:1px solid #D6D2C9;position:relative;z-index:3;padding-right:{{ indexGutter }}">
+        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="11">
+          <a href="#contact" onMouseEnter="{{ p.enter }}" onMouseLeave="{{ leaveProj }}" style="display:grid;grid-template-columns:44px minmax(0,1.7fr) minmax(0,1fr) minmax(0,.8fr) 110px;gap:clamp(10px,1.6vw,28px);align-items:center;border-bottom:1px solid #D6D2C9;padding:clamp(14px,1.5vw,20px) 4px;color:#131416;transition:color 200ms ease,background 300ms ease" style-hover="color:var(--sig,#1636C8);background:rgba(19,20,22,.03)">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#5E5D58">{{ p.num }}</span>
+            <span style="font-size:clamp(17px,1.75vw,26px);font-weight:500;letter-spacing:-.028em;line-height:1.15">{{ p.name }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#55544F">{{ p.place }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5E5D58">{{ p.sector }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;text-align:right">{{ p.value }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+    <sc-if value="{{ showFlags }}" hint-placeholder-val="{{ true }}">
+      <p style="margin:22px 4px 0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5E5D58;line-height:1.8;max-width:70ch">[Content required] Project&#8211;location pairing, sector, completion date and claim type to be confirmed per project. Client names require written permission before publication. &#163;2.1M+ is the sum of values already published by Lite Build, not a revenue figure.</p>
+    </sc-if>
+  </section>
+
+  <section data-tone="dark" style="background:#24262A;color:#EDEAE3;padding:clamp(72px,8vw,130px) clamp(20px,4vw,64px)">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,234,227,.5);margin-bottom:clamp(36px,4vw,64px)">05 / Standing</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;border-top:1px solid rgba(237,234,227,.18)">
+      <sc-for list="{{ figures }}" as="f" hint-placeholder-count="4">
+        <div style="padding:clamp(24px,3vw,44px) 0 clamp(20px,2.4vw,32px);border-right:1px solid rgba(237,234,227,.14);padding-right:24px">
+          <div style="font-size:clamp(40px,5.6vw,88px);font-weight:600;letter-spacing:-.05em;line-height:.9">{{ f.n }}</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:14px;color:rgba(237,234,227,.8)">{{ f.label }}</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:rgba(237,234,227,.42);margin-top:8px;line-height:1.6">{{ f.note }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,3.5vw,64px);margin-top:clamp(44px,5vw,80px);border-top:1px solid rgba(237,234,227,.18);padding-top:clamp(28px,3vw,44px)">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,234,227,.5);margin-bottom:18px">Accreditations held</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <sc-for list="{{ accreditations }}" as="a" hint-placeholder-count="6">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(237,234,227,.28);padding:9px 13px;color:rgba(237,234,227,.85)">{{ a.name }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,234,227,.5);margin-bottom:18px">Who we work with</div>
+        <p style="margin:0;font-size:clamp(17px,1.8vw,26px);font-weight:500;letter-spacing:-.03em;line-height:1.25">Insurers. Loss adjusters. Commercial organisations. Property professionals. Private clients.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding:clamp(72px,8vw,140px) clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,72px);align-items:end">
+    <div style="min-width:0">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5E5D58;margin-bottom:clamp(24px,3vw,44px)">06 / People</div>
+      <h2 style="margin:0;font-size:clamp(34px,5.4vw,92px);font-weight:600;letter-spacing:-.05em;line-height:.94;text-transform:uppercase">Sam<br />&amp; Chris</h2>
+      <p style="margin:clamp(24px,3vw,40px) 0 0;max-width:52ch;font-size:clamp(15px,1.1vw,17px);line-height:1.55;letter-spacing:-.01em;color:#4A4B4E">A client needed a contractor to step in after their original builder could not complete the work. Sam and Chris finished it &#8212; a full house remodel and extension, delivered to an exceptional standard. Lite Build came out of that job, and the standard set on it has not moved since.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(24px,3vw,48px);margin-top:clamp(28px,3vw,44px);border-top:1px solid #D6D2C9;padding-top:24px">
+        <div style="max-width:34ch">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px">Sam</div>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#4A4B4E">Electrical and building services. M&amp;E, fire, security, lighting and mechanical installation across residential, commercial and industrial projects.</p>
+        </div>
+        <div style="max-width:34ch">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px">Chris</div>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#4A4B4E">Construction and insurance reinstatement. Extensions, new build and commercial refurbishment, then fire and flood restoration up to complete rebuilds.</p>
+        </div>
+      </div>
+    </div>
+    <div style="aspect-ratio:4/5;background:#DED9CF;background-image:repeating-linear-gradient(135deg,transparent 0 13px,rgba(19,20,22,.06) 13px 14px);display:flex;align-items:flex-end;padding:22px;min-width:0">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#55544F;line-height:1.7">Portrait required &#8212; Sam and Chris on site.<br />Natural light, working clothes, no staging.</span>
+    </div>
+  </section>
+
+  <section data-tone="dark" style="background:#131416;color:#EDEAE3;padding:clamp(64px,7vw,120px) clamp(20px,4vw,64px);border-top:1px solid #2C2D31">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,234,227,.5);margin-bottom:clamp(28px,3vw,48px)">07 / Related company</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,4vw,72px);align-items:end">
+      <div>
+        <h2 style="margin:0;font-size:clamp(30px,4.2vw,68px);font-weight:600;letter-spacing:-.045em;line-height:.96;text-transform:uppercase">Lite Response</h2>
+        <p style="margin:20px 0 0;max-width:44ch;font-size:clamp(15px,1.1vw,17px);line-height:1.55;color:rgba(237,234,227,.66)">Drying, thermal fogging, decontamination and specialist cleaning. Where Lite Build works in weeks, Lite Response works in hours. Same standard, different tempo &#8212; and a separate website.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(237,234,227,.42);line-height:1.8">Mitigation &#183; Drying &#183; Decontamination<br />Opens in a new tab &#183; no duplicated content here</div>
+        <a href="https://literesponse.co.uk/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:16px 22px;background:var(--sig,#1636C8);color:#EDEAE3;transition:opacity 250ms ease" style-hover="opacity:.82">Visit Lite Response <span style="font-size:14px">&#8599;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding:clamp(72px,8vw,130px) clamp(20px,4vw,64px) clamp(48px,5vw,80px)">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5E5D58;margin-bottom:clamp(28px,3vw,48px)">08 / Start</div>
+    <h2 style="margin:0 0 clamp(36px,4vw,64px);font-size:clamp(34px,5.8vw,104px);font-weight:600;letter-spacing:-.05em;line-height:.94;text-transform:uppercase">Two ways in</h2>
+    <div style="border-top:1px solid #D6D2C9">
+      <a href="mailto:info@litebuild.co.uk?subject=Insurance%20claim%20enquiry" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #D6D2C9;padding:clamp(22px,2.6vw,38px) 4px;transition:color 200ms ease,padding-left 320ms cubic-bezier(.76,0,.24,1)" style-hover="color:var(--sig,#1636C8);padding-left:18px">
+        <span style="font-size:clamp(22px,2.8vw,44px);font-weight:500;letter-spacing:-.035em">Insurance claim &amp; reinstatement</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#55544F">Insurers &#183; loss adjusters &#183; policyholders &#8594;</span>
+      </a>
+      <a href="mailto:info@litebuild.co.uk?subject=Project%20enquiry" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #D6D2C9;padding:clamp(22px,2.6vw,38px) 4px;transition:color 200ms ease,padding-left 320ms cubic-bezier(.76,0,.24,1)" style-hover="color:var(--sig,#1636C8);padding-left:18px">
+        <span style="font-size:clamp(22px,2.8vw,44px);font-weight:500;letter-spacing:-.035em">Renovation, extension &amp; new build</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#55544F">Private &#183; commercial &#8594;</span>
+      </a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:clamp(20px,2.5vw,40px);margin-top:clamp(36px,4vw,64px)">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#5E5D58;margin-bottom:10px">Email</div>
+        <a href="mailto:info@litebuild.co.uk" style="font-size:clamp(15px,1.2vw,19px);letter-spacing:-.015em;border-bottom:1px solid #D6D2C9;padding-bottom:3px">info@litebuild.co.uk</a>
+      </div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#5E5D58;margin-bottom:10px">Direct</div>
+        <a href="tel:07873866290" style="font-size:clamp(15px,1.2vw,19px);letter-spacing:-.015em;display:block">07873 866290</a>
+        <a href="tel:07525024563" style="font-size:clamp(15px,1.2vw,19px);letter-spacing:-.015em;display:block;margin-top:4px">07525 024563</a>
+      </div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#5E5D58;margin-bottom:10px">Coverage</div>
+        <div style="font-size:clamp(15px,1.2vw,19px);letter-spacing:-.015em">Throughout the UK</div>
+      </div>
+      <sc-if value="{{ showFlags }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sig,#1636C8);margin-bottom:10px">[Content required]</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5E5D58;line-height:1.8">Registered office &#183; company no.<br />Out-of-hours route &#183; response time<br />PL / EL cover levels</div>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid #D6D2C9;padding:clamp(36px,4vw,64px) clamp(20px,4vw,64px) 28px;display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,64px);justify-content:space-between;align-items:flex-start">
+    <div>
+      <div style="font-size:clamp(24px,3.4vw,54px);font-weight:600;letter-spacing:-.045em;line-height:1">LITE BUILD</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5E5D58;margin-top:12px;line-height:1.8">Construction &#183; Refurbishment &#183; Insurance reinstatement<br />Lite Build Ltd &#183; United Kingdom</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,72px);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase">
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;color:#5E5D58">
+        <a href="#top">Privacy</a><a href="#top">Cookies</a><a href="https://www.instagram.com/lite_build" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=100094622652356" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <a href="https://literesponse.co.uk/" target="_blank" rel="noopener" style="color:var(--sig,#1636C8)">Lite Response &#8599;</a>
+        <span style="color:#5E5D58">Concept 02 &#183; Homepage</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#1636C8&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#1636C8&quot;,&quot;#0F3A6B&quot;,&quot;#B4432A&quot;,&quot;#131416&quot;],&quot;section&quot;:&quot;Identity&quot;},&quot;introEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;},&quot;showContentFlags&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
+const LB_SERVICES = [
+  { num: '01', title: 'Fire', note: 'Restoration, insurance reinstatement, full reconstruction', image: 'Fire-damaged interior — structural stripping and make-safe' },
+  { num: '02', title: 'Water', note: 'Escape of water, flood, drying, decontamination, reinstatement', image: 'Flooded ground floor — removal of affected materials' },
+  { num: '03', title: 'Storm', note: 'Emergency make-safe, impact damage, securing the property', image: 'Storm damage — roof and fenestration make-safe' },
+  { num: '04', title: 'Renovation', note: 'Refurbishment, structural alteration, interior remodelling', image: 'Completed open-plan interior — finished environment' },
+  { num: '05', title: 'New build', note: 'Design and build, extensions, loft conversion, new homes', image: 'Extension under construction — structural frame' }
+];
+
+const LB_PROJECTS = [
+  { num: '001', name: 'Biffa Bins, Office Refurbishment', place: 'Ashford, Kent', sector: 'Commercial · fire', value: '£800,000' },
+  { num: '002', name: 'Cumberland Mansions', place: 'West Hampstead, London', sector: 'Residential block', value: '£370,000' },
+  { num: '003', name: 'Brightlingsea', place: 'Brightlingsea, Essex', sector: 'Reinstatement', value: '£180,000' },
+  { num: '004', name: 'Westacott', place: 'Hayes, London', sector: 'Reinstatement', value: '£175,000' },
+  { num: '005', name: 'Hammersmith', place: 'Hammersmith, London', sector: 'Reinstatement', value: '£125,000' },
+  { num: '006', name: 'Hooked Fish & Chip', place: 'West Drayton, London', sector: 'Hospitality', value: '£105,000' },
+  { num: '007', name: 'Crooked Billet Pub', place: 'London Colney', sector: 'Hospitality', value: '£100,000' },
+  { num: '008', name: 'Arnos Grove', place: 'Southgate, London', sector: 'Reinstatement', value: '£97,000' },
+  { num: '009', name: 'MTV Housing', place: "Bishop's Stortford", sector: 'Housing', value: '£75,000' },
+  { num: '010', name: 'Acton High Street', place: 'Acton, London', sector: 'Commercial', value: '£75,000' },
+  { num: '011', name: 'Lennox Gardens', place: 'Knightsbridge, London', sector: 'Residential', value: '£65,000' }
+];
+
+const LB_SCOPE = [
+  { label: 'Full M&E installation', tag: 'Office' },
+  { label: 'New internal walls & fire doors', tag: 'Office' },
+  { label: 'Bathrooms & WC areas', tag: 'Office' },
+  { label: 'Grid ceilings, windows & doors', tag: 'Office' },
+  { label: 'Air conditioning to all rooms', tag: 'Added' },
+  { label: 'Solar panels', tag: 'Added' },
+  { label: 'Resin floors & wall removal', tag: 'Warehouse' },
+  { label: 'Full roof covering replacement', tag: 'Warehouse' },
+  { label: 'Partial rewire & new doors', tag: 'Warehouse' },
+  { label: 'New perimeter fencing to yard', tag: 'Warehouse' }
+];
+
+const LB_FIGURES = [
+  { n: '£2.1M+', label: 'Published project value', note: 'Sum of values published by Lite Build' },
+  { n: '11', label: 'Projects published', note: 'Kent · London · Essex · Hertfordshire' },
+  { n: '06', label: 'Accreditations held', note: 'Registration numbers required' },
+  { n: '05', label: 'Delivery disciplines', note: 'Fire · water · storm · renovation · new build' }
+];
+
+const LB_ACCREDITATIONS = [
+  { name: 'ECS' }, { name: 'CHAS' }, { name: 'PQS / SSIP approved' },
+  { name: 'City & Guilds' }, { name: 'SMSTS' }, { name: 'Dewpoint TechDEW' }
+];
+
+class Component extends DCLogic {
+  state = { introUp: false, introMounted: true, svc: 0, proj: -1, projTop: 0, navDark: true, menuOpen: false, narrow: false };
+
+  _services = LB_SERVICES.map((s, i) => ({ ...s, enter: () => { if (this.state.svc !== i) this.setState({ svc: i }); } }));
+  _projects = LB_PROJECTS.map((p, i) => ({
+    ...p,
+    enter: (e) => {
+      const el = e && e.currentTarget;
+      const top = el ? el.offsetTop + el.offsetHeight / 2 - 90 : 0;
+      if (this.state.proj !== i || this.state.projTop !== top) this.setState({ proj: i, projTop: top });
+    }
+  }));
+  _leaveProj = () => { if (this.state.proj !== -1) this.setState({ proj: -1 }); };
+  _toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+
+  componentDidMount() {
+    const n0 = window.innerWidth < 860;
+    if (n0 !== this.state.narrow) this.setState({ narrow: n0 });
+    this._onResize = () => {
+      const n = window.innerWidth < 860;
+      if (n !== this.state.narrow) this.setState({ narrow: n });
+      if (this._measure) this._measure();
+    };
+    window.addEventListener('resize', this._onResize);
+
+    const seen = (() => { try { return sessionStorage.getItem('lb-intro-seen') === '1'; } catch (e) { return false; } })();
+    if (this.props.introEnabled === false || seen) {
+      this.setState({ introMounted: false });
+    } else {
+      this._t1 = setTimeout(() => this.setState({ introUp: true }), 1400);
+      this._t2 = setTimeout(() => {
+        this.setState({ introMounted: false });
+        try { sessionStorage.setItem('lb-intro-seen', '1'); } catch (e) {}
+      }, 2500);
+    }
+
+    this._bands = [];
+    this._measure = () => {
+      this._bands = Array.from(document.querySelectorAll('[data-tone="dark"]'))
+        .map(el => [el.offsetTop, el.offsetTop + el.offsetHeight]);
+    };
+    this._ticking = false;
+    this._onScroll = () => {
+      if (this._ticking) return;
+      this._ticking = true;
+      requestAnimationFrame(() => {
+        this._ticking = false;
+        const y = window.scrollY + 56;
+        let dark = false;
+        for (const b of this._bands) { if (y >= b[0] && y < b[1]) { dark = true; break; } }
+        if (dark !== this.state.navDark) this.setState({ navDark: dark });
+      });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._mt = setTimeout(() => { this._measure(); this._onScroll(); }, 300);
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this._t1); clearTimeout(this._t2); clearTimeout(this._mt);
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('resize', this._onResize);
+  }
+
+  renderVals() {
+    const sig = this.props.accentColor || '#1636C8';
+    const dark = this.state.navDark;
+    const narrow = this.state.narrow;
+
+    const pi = Math.max(0, this.state.proj);
+
+    return {
+      sig,
+      showFlags: this.props.showContentFlags !== false,
+      introMounted: this.state.introMounted,
+      introTransform: this.state.introUp ? 'translateY(-100%)' : 'translateY(0)',
+      navColor: dark ? '#EDEAE3' : '#131416',
+      navBg: dark ? 'rgba(19,20,22,0.42)' : 'rgba(237,234,227,0.88)',
+      navRule: dark ? 'rgba(237,234,227,0.14)' : '#D6D2C9',
+      navLinksDisplay: narrow ? 'none' : 'flex',
+      menuBtnDisplay: narrow ? 'block' : 'none',
+      menuOpen: this.state.menuOpen,
+      toggleMenu: this._toggleMenu,
+      services: this._services,
+      svcOffset: 'translateY(-' + this.state.svc * 460 + 'px)',
+      projects: this._projects,
+      leaveProj: this._leaveProj,
+      indexGutter: narrow ? '0px' : '300px',
+      projPanelOpacity: (this.state.proj < 0 || narrow) ? 0 : 1,
+      projPanelY: 'translateY(' + Math.max(0, this.state.projTop) + 'px)',
+      projImgOffset: 'translateY(-' + pi * 180 + 'px)',
+      scope: LB_SCOPE,
+      figures: LB_FIGURES,
+      accreditations: LB_ACCREDITATIONS
+    };
+  }
+}
+</script>
+</body>
+</html>
