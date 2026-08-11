@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body { margin: 0; background: #FFFFFF; color: #0F1113; font-family: 'Instrument Sans', Helvetica, Arial, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: #1636C8; }
+  ::selection { background: #1636C8; color: #FFFFFF; }
+  @keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes lbHeroDrift {
+    0% { transform:scale(1.02) translate3d(0,0,0); }
+    100% { transform:scale(1.075) translate3d(-0.8%,-0.6%,0); }
+  }
+  @keyframes lbFloat {
+    0%,100% { transform:translateY(0) rotate(-1.6deg); }
+    50% { transform:translateY(-9px) rotate(-.7deg); }
+  }
+  @keyframes lbArrowNudge {
+    0%,100% { transform:translateX(0); }
+    50% { transform:translateX(6px); }
+  }
+  @keyframes lbCue {
+    0%,100% { opacity:.45; transform:translateY(0); }
+    50% { opacity:1; transform:translateY(7px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</helmet>
+
+<div style="--sig:{{ sig }};background:#FFFFFF;color:#0F1113;overflow-x:hidden;position:relative">
+
+  <sc-if value="{{ introMounted }}" hint-placeholder-val="{{ true }}">
+    <div style="position:fixed;inset:0;z-index:200;background:#0F1113;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:transform 1100ms cubic-bezier(.72,0,.2,1);transform:{{ introTransform }}">
+      <img src="assets/lite-build-logo-white.png" alt="Lite Build" style="width:min(54vw,420px);height:auto;display:block" />
+    </div>
+  </sc-if>
+
+  <header style="position:fixed;top:0;left:0;right:0;z-index:100;padding:{{ headerPad }};display:flex;align-items:center;justify-content:space-between;gap:24px;transition:color 500ms ease,background 500ms ease,padding 400ms ease;color:{{ navColor }};background:{{ navBg }};backdrop-filter:blur(12px)">
+    <a href="#top" style="flex:0 0 auto;display:flex;align-items:center;height:22px">
+      <sc-if value="{{ logoDark }}" hint-placeholder-val="{{ true }}">
+        <img src="assets/lite-build-logo-white.png" alt="Lite Build" style="height:100%;width:auto;display:block" />
+      </sc-if>
+      <sc-if value="{{ logoLight }}" hint-placeholder-val="{{ false }}">
+        <img src="assets/lite-build-logo-dark.png" alt="Lite Build" style="height:100%;width:auto;display:block" />
+      </sc-if>
+    </a>
+    <div style="display:flex;align-items:center;gap:18px;flex:0 0 auto">
+      <a href="https://literesponse.co.uk/" target="_blank" rel="noopener" style="font-size:14px;letter-spacing:-.01em;color:{{ navLinkAlt }};display:{{ navLinksDisplay }};align-items:center;gap:7px;transition:gap 260ms ease" style-hover="gap:11px">Lite Response <span style="font-size:13px">&#8599;</span></a>
+      <button type="button" onClick="{{ toggleMenu }}" aria-label="Menu" style="position:relative;width:40px;height:40px;flex:0 0 auto;background:none;border:1px solid currentColor;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center">
+        <span style="position:absolute;width:16px;height:1.5px;background:currentColor;{{ burgerLine1Style }}"></span>
+        <span style="position:absolute;width:16px;height:1.5px;background:currentColor;{{ burgerLine2Style }}"></span>
+      </button>
+    </div>
+  </header>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:150;background:#0F1113;color:#FFFFFF;display:flex;flex-direction:column;padding:20px clamp(20px,5vw,64px) clamp(32px,4vw,56px)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex:0 0 auto">
+        <img src="assets/lite-build-logo-white.png" alt="Lite Build" style="height:22px;width:auto;display:block" />
+        <button type="button" onClick="{{ toggleMenu }}" aria-label="Close menu" style="position:relative;width:40px;height:40px;background:none;border:1px solid #34373C;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center">
+          <span style="position:absolute;width:16px;height:1.5px;background:#FFFFFF;transform:rotate(45deg)"></span>
+          <span style="position:absolute;width:16px;height:1.5px;background:#FFFFFF;transform:rotate(-45deg)"></span>
+        </button>
+      </div>
+      <div style="flex:1 1 auto;display:flex;flex-direction:{{ menuDirection }};align-items:{{ menuAlign }};justify-content:center;gap:clamp(32px,5vw,72px)">
+        <nav style="display:flex;flex-direction:column;gap:clamp(4px,.8vw,10px)">
+          <sc-for list="{{ menuLinks }}" as="m" hint-placeholder-count="4">
+            <a href="{{ m.href }}" onClick="{{ toggleMenu }}" style="{{ m.style }}">{{ m.name }}</a>
+          </sc-for>
+        </nav>
+        <div style="width:min(100%,300px);display:flex;flex-direction:column;gap:clamp(22px,2.6vw,34px);{{ menuAsideStyle }}">
+          <a href="https://literesponse.co.uk/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;font-size:16px;color:#8FA6FF">Lite Response <span style="font-size:14px">&#8599;</span></a>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <a href="mailto:info@litebuild.co.uk" style="font-size:16px;color:#FFFFFF" style-hover="color:#8FA6FF">info@litebuild.co.uk</a>
+            <a href="tel:07873866290" style="font-size:16px;color:#FFFFFF" style-hover="color:#8FA6FF">07873 866290</a>
+          </div>
+          <p style="margin:0;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.5)">Construction, refurbishment and reinstatement across London and the South East.</p>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <section id="top" data-tone="dark" data-screen-label="Hero" style="position:relative;min-height:100svh;background:#0F1113;color:#FFFFFF;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden">
+    <div style="position:absolute;inset:0;background-image:url(assets/projects/hammersmith-hero.jpg);background-size:cover;background-position:center"></div>
+    <img src="assets/projects/hammersmith-hero.jpg" ref="{{ heroImgRef }}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:lbHeroDrift 18s cubic-bezier(.16,1,.3,1) infinite alternate;transform-origin:center" />
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,.62) 0%,rgba(10,11,13,.28) 34%,rgba(10,11,13,.82) 78%,rgba(10,11,13,.94) 100%)"></div>
+
+    <div style="position:relative;margin-bottom:auto"></div>
+
+    <div style="position:relative;padding:96px clamp(20px,4.5vw,88px) clamp(34px,3.6vw,58px)">
+      <h1 style="margin:0;font-weight:600;letter-spacing:-.045em;line-height:.9;text-transform:uppercase;font-size:clamp(34px,7.1vw,128px)">
+        Construction,<br />refurbishment<br />and reinstatement,
+      </h1>
+      <div style="margin:clamp(10px,1.2vw,20px) 0 0;padding-left:min(30vw,420px);font-size:clamp(19px,2.7vw,48px);font-weight:400;letter-spacing:-.025em;line-height:1.05;color:rgba(255,255,255,.92)">delivered with confidence.</div>
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:clamp(26px,3vw,56px);margin-top:clamp(32px,4.4vw,72px)">
+        <p style="margin:0;width:min(100%,54ch);font-size:clamp(14px,1.05vw,16px);line-height:1.62;letter-spacing:-.005em;color:rgba(255,255,255,.78)">Lite Build delivers professionally managed projects across high-end residential properties, social housing, commercial premises and industrial buildings. From complex damage reinstatement to planned renovations and extensions, we combine practical construction expertise with clear communication and accountable project delivery.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+          <a href="#contact" style="font-size:15px;letter-spacing:-.015em;background:var(--sig,#1636C8);color:#FFFFFF;padding:15px 26px;border-radius:8px;transition:transform 220ms ease,opacity 220ms ease;display:inline-block" style-hover="opacity:.9;transform:translateY(-2px);color:#FFFFFF">Discuss a project</a>
+          <a href="#projects" style="font-size:15px;letter-spacing:-.015em;color:#FFFFFF;padding:15px 26px;border:1px solid rgba(255,255,255,.42);border-radius:8px;transition:background 220ms ease,border-color 220ms ease" style-hover="background:rgba(255,255,255,.12);border-color:#FFFFFF;color:#FFFFFF">View our projects</a>
+        </div>
+      </div>
+      <a href="#about" aria-label="Scroll to company introduction" style="position:absolute;right:clamp(20px,4.5vw,88px);bottom:clamp(20px,2vw,32px);display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.76);font-size:13px;letter-spacing:-.01em">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--sig,#1636C8);display:block;animation:lbCue 1.8s ease-in-out infinite"></span>
+        Scroll to explore
+      </a>
+    </div>
+  </section>
+
+  <section id="about" ref="{{ aboutRef }}" style="background:#FFFFFF;padding:clamp(76px,9vw,164px) clamp(20px,4.5vw,88px) clamp(72px,8vw,140px)">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:clamp(28px,5vw,96px)">
+      <h2 style="margin:0;width:min(100%,10ch);font-weight:600;letter-spacing:-.05em;line-height:.92;text-transform:uppercase;font-size:clamp(42px,7.2vw,118px);{{ aboutHeadlineStyle }}">Built on experience.</h2>
+      <div style="width:min(100%,470px);padding-top:clamp(2px,1vw,16px);{{ aboutSubStyle }}">
+        <div style="font-size:clamp(24px,3vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.04;color:var(--sig,#1636C8)">Focused on delivery.</div>
+        <p style="margin:clamp(22px,2.4vw,34px) 0 0;font-size:clamp(14px,1.05vw,16px);line-height:1.65;letter-spacing:-.005em;color:#4A4F56">Lite Build was founded by Sam and Chris, bringing together complementary expertise across construction, building services and insurance reinstatement. Their shared focus on quality, clear communication and professional project delivery continues to shape the business today.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:{{ twoCols }};gap:clamp(18px,2vw,30px);margin-top:clamp(48px,6vw,104px);align-items:stretch">
+      <div style="border-radius:18px;overflow:hidden;min-height:clamp(340px,48vw,720px);{{ aboutImgWrapStyle }}">
+        <img src="assets/projects/pimlico.jpg" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block" />
+      </div>
+      <div style="background:var(--sig,#1636C8);color:#FFFFFF;border-radius:18px;padding:clamp(30px,4.2vw,72px);display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(22px,2.8vw,34px);{{ aboutPanelStyle }}">
+        <div>
+          <div style="font-size:15px;font-weight:500;letter-spacing:-.015em;color:rgba(255,255,255,.72)">Lite Build</div>
+          <p style="margin:clamp(18px,2.4vw,34px) 0 0;font-size:clamp(26px,3.4vw,56px);font-weight:500;letter-spacing:-.038em;line-height:1.06;max-width:15ch">Practical expertise, clear communication and accountable project delivery.</p>
+        </div>
+        <p style="margin:0;font-size:clamp(19px,1.9vw,28px);line-height:1.52;letter-spacing:-.012em;color:rgba(255,255,255,.9);max-width:46ch">Supported by a growing team, skilled tradespeople and trusted specialist subcontractors, Lite Build provides the technical knowledge, practical experience and project oversight required to deliver work safely, efficiently and to a consistently high standard.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" ref="{{ projectsRef }}" data-screen-label="Selected work" style="padding:0 clamp(20px,4.5vw,88px) clamp(72px,9vw,150px)">
+    <div style="display:flex;flex-wrap:wrap;gap:20px clamp(28px,4vw,72px);align-items:flex-end;justify-content:space-between;{{ projectsHeaderStyle }}">
+      <h2 style="margin:0;font-size:clamp(30px,5.4vw,88px);font-weight:500;letter-spacing:-.04em;line-height:.98;width:min(100%,14ch)">Selected work</h2>
+      <p style="margin:0;width:min(100%,46ch);font-size:clamp(14px,1.05vw,16px);line-height:1.62;color:#4A4F56">Fire and water damage reinstatement, structural repair and planned refurbishment across residential, commercial and industrial properties, from first inspection through to completed handover.</p>
+    </div>
+
+    <a href="#case-study-cumberland-mansions" style="display:block;margin-top:clamp(40px,5vw,84px);color:#0F1113;--rv:0;transition:color 260ms ease" style-hover="--rv:1;color:var(--sig,#1636C8)">
+      <div style="border-radius:16px;overflow:hidden;aspect-ratio:{{ heroProjRatio }};{{ projectHeroRevealStyle }}">
+        <img src="assets/projects/cumberland-hero.jpg" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 800ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.03)" />
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px clamp(28px,4vw,72px);align-items:flex-end;justify-content:space-between;margin-top:22px">
+        <div>
+          <h3 style="margin:0;font-size:clamp(24px,3.2vw,52px);font-weight:500;letter-spacing:-.035em;line-height:1.02;display:flex;align-items:center;gap:14px">Cumberland Mansions<span style="font-size:.5em;opacity:var(--rv,0);transform:translateX(calc(var(--rv,0) * 10px - 10px));transition:opacity 300ms ease,transform 300ms ease">&#8594;</span></h3>
+          <div style="margin-top:8px;font-size:14px;color:#5A6069">West Hampstead, London &#183; Residential refurbishment</div>
+        </div>
+        <sc-if value="{{ showProjText }}" hint-placeholder-val="{{ true }}">
+          <p style="margin:0;width:min(100%,44ch);font-size:clamp(14px,1.05vw,16px);line-height:1.62;color:#4A4F56">A 32-flat mansion block restored without residents ever having to leave. Phased scaffolding, roof renewal and full elevation repairs, delivered flat by flat.</p>
+        </sc-if>
+      </div>
+    </a>
+
+    <div style="display:grid;grid-template-columns:{{ pairCols }};gap:clamp(28px,3.6vw,64px);margin-top:clamp(48px,6vw,110px);{{ projectPairRevealStyle }}">
+      <a href="#case-study-biffa-bins" style="display:block;color:#0F1113;--rv:0;transition:color 260ms ease" style-hover="--rv:1;color:var(--sig,#1636C8)">
+        <div style="border-radius:16px;overflow:hidden;aspect-ratio:4/3">
+          <img src="assets/projects/biffa-hero.jpg" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 800ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.03)" />
+        </div>
+        <h3 style="margin:20px 0 0;font-size:clamp(20px,2.2vw,32px);font-weight:500;letter-spacing:-.03em;display:flex;align-items:center;gap:12px">Biffa Bins<span style="font-size:.55em;opacity:var(--rv,0);transform:translateX(calc(var(--rv,0) * 8px - 8px));transition:opacity 300ms ease,transform 300ms ease">&#8594;</span></h3>
+        <div style="margin-top:6px;font-size:14px;color:#5A6069">Ashford, Kent &#183; Commercial reinstatement</div>
+        <sc-if value="{{ showProjText }}" hint-placeholder-val="{{ true }}">
+          <p style="margin:12px 0 0;font-size:14.5px;line-height:1.62;color:#4A4F56;max-width:46ch">Fire from a neighbouring tyre yard left only the shell standing. Lite Build rebuilt the interior from scratch, then extended into the warehouse next door, adding air conditioning and solar panels through project savings.</p>
+        </sc-if>
+      </a>
+      <a href="#case-study-hammersmith" style="display:block;color:#0F1113;--rv:0;transition:color 260ms ease" style-hover="--rv:1;color:var(--sig,#1636C8)">
+        <div style="border-radius:16px;overflow:hidden;aspect-ratio:4/3">
+          <img src="assets/projects/hammersmith-hero.jpg" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 800ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.03)" />
+        </div>
+        <h3 style="margin:20px 0 0;font-size:clamp(20px,2.2vw,32px);font-weight:500;letter-spacing:-.03em;display:flex;align-items:center;gap:12px">Hammersmith<span style="font-size:.55em;opacity:var(--rv,0);transform:translateX(calc(var(--rv,0) * 8px - 8px));transition:opacity 300ms ease,transform 300ms ease">&#8594;</span></h3>
+        <div style="margin-top:6px;font-size:14px;color:#5A6069">Hammersmith, London &#183; Residential basement refurbishment</div>
+        <sc-if value="{{ showProjText }}" hint-placeholder-val="{{ true }}">
+          <p style="margin:12px 0 0;font-size:14.5px;line-height:1.62;color:#4A4F56;max-width:46ch">Severe water ingress had stripped the basement back to brick. Lite Build tanked, refitted and redecorated it end to end, delivered ahead of programme.</p>
+        </sc-if>
+      </a>
+    </div>
+
+    <sc-if value="{{ showProjText }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:clamp(56px,7vw,124px);display:flex;flex-wrap:wrap;gap:clamp(24px,3vw,56px);align-items:flex-end;justify-content:space-between">
+        <p style="margin:0;width:min(100%,34ch);font-size:clamp(21px,2.6vw,40px);font-weight:400;letter-spacing:-.028em;line-height:1.24">&#8220;Sam and Chris understood what I wanted to achieve from the outset and developed practical solutions throughout. A complex project was made straightforward by their approach, and I could not recommend them more highly.&#8221;</p>
+        <div style="font-size:14px;color:#5A6069;line-height:1.7">Private client<br />Hammersmith basement refurbishment</div>
+      </div>
+    </sc-if>
+  </section>
+
+  <section id="services" ref="{{ servicesRef }}" style="background:#F3F4F6;padding:clamp(72px,9vw,150px) clamp(20px,4.5vw,88px)">
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,80px);align-items:flex-end;justify-content:space-between;{{ servicesHeaderStyle }}">
+      <h2 style="margin:0;font-size:clamp(24px,3.4vw,58px);font-weight:500;letter-spacing:-.035em;line-height:1.06;width:min(100%,22ch)">A complete service for construction, refurbishment and reinstatement.</h2>
+      <div style="width:min(100%,420px);display:flex;flex-direction:column;gap:16px">
+        <p style="margin:0;font-size:clamp(14px,1.05vw,16px);line-height:1.62;color:#4A4F56">Lite Build delivers professionally managed projects across residential, social housing, commercial and industrial properties.</p>
+        <p style="margin:0;font-size:clamp(14px,1.05vw,16px);line-height:1.62;color:#4A4F56">Our services include fire and water damage reinstatement, storm and impact repairs, subsidence-related works, renovations, extensions and new-build projects. Each project is carefully planned, coordinated and delivered with a clear focus on safety, quality and communication.</p>
+      </div>
+    </div>
+
+    <div style="position:relative;margin-top:clamp(44px,5.5vw,88px)">
+      <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+        <a href="{{ s.href }}" onMouseEnter="{{ s.enter }}" style="display:flex;align-items:baseline;gap:clamp(14px,2.4vw,40px);border-top:1px solid #DFE2E6;padding:clamp(18px,2.1vw,32px) 0;color:#0F1113;transition:color 240ms ease,padding-left 420ms cubic-bezier(.16,1,.3,1)" style-hover="color:var(--sig,#1636C8);padding-left:12px">
+          <span style="font-size:13px;color:#8B929B;flex:0 0 auto;position:relative;top:-.5em">{{ s.num }}</span>
+          <span style="font-size:clamp(22px,4.1vw,66px);font-weight:500;letter-spacing:-.04em;line-height:1;flex:1 1 auto">{{ s.name }}</span>
+        </a>
+      </sc-for>
+      <div style="border-top:1px solid #DFE2E6"></div>
+      <sc-if value="{{ svcHover }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;top:0;right:clamp(0px,2vw,32px);width:min(31vw,350px);pointer-events:none;z-index:5;transition:transform 620ms cubic-bezier(.16,1,.3,1),opacity 360ms ease;transform:{{ svcTop }};opacity:1">
+          <div style="position:relative">
+            <div style="position:absolute;inset:16px -12px -16px 12px;background:rgba(22,54,200,.12);border-radius:18px"></div>
+            <div style="position:relative;height:clamp(190px,17vw,250px);border-radius:16px;overflow:hidden;box-shadow:0 18px 42px rgba(15,17,19,.10);transform:rotate({{ svcRotate }});transition:transform 520ms cubic-bezier(.16,1,.3,1)">
+              <img src="{{ svcImage }}" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 700ms cubic-bezier(.16,1,.3,1)" />
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="margin-top:clamp(40px,5vw,72px)">
+      <a href="#contact" style="font-size:15px;letter-spacing:-.015em;background:var(--sig,#1636C8);color:#FFFFFF;padding:15px 26px;border-radius:8px;display:inline-block;transition:opacity 220ms ease,transform 220ms ease" style-hover="opacity:.9;transform:translateY(-2px);color:#FFFFFF">Talk to us about your project</a>
+    </div>
+  </section>
+
+  <section data-tone="dark" data-screen-label="Delivery" ref="{{ deliveryRef }}" style="background:#0F1113;color:#FFFFFF;padding:clamp(72px,9vw,150px) clamp(20px,4.5vw,88px)">
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(32px,4.5vw,80px);align-items:flex-start">
+      <div style="flex:1 1 420px;min-width:min(100%,300px)">
+        <h2 style="margin:0;font-size:clamp(28px,4.6vw,78px);font-weight:600;letter-spacing:-.045em;line-height:.96;text-transform:uppercase;{{ deliveryHeadlineStyle }}">The work is only as good as the way it is delivered.</h2>
+        <div style="margin-top:clamp(28px,3.4vw,52px);border-radius:16px;overflow:hidden;aspect-ratio:4/3;{{ deliveryImgStyle }}">
+          <img src="assets/projects/delivery-site.jpg" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block" />
+        </div>
+      </div>
+      <div style="flex:1 1 400px;min-width:min(100%,300px);display:grid;grid-template-columns:{{ credCols }};gap:clamp(24px,2.8vw,44px)">
+        <sc-for list="{{ credsList }}" as="c" hint-placeholder-count="5">
+          <div style="{{ c.style }}">
+            <div style="font-size:14px;font-weight:600;color:#8FA6FF;margin-bottom:10px">{{ c.num }}</div>
+            <div style="font-size:clamp(17px,1.6vw,23px);font-weight:500;letter-spacing:-.022em;line-height:1.16">{{ c.name }}</div>
+            <p style="margin:10px 0 0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.68)">{{ c.line }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(64px,8vw,130px) clamp(20px,4.5vw,88px)">
+    <div style="display:flex;flex-wrap:wrap;gap:16px 40px;align-items:baseline;justify-content:space-between">
+      <h3 style="margin:0;font-size:clamp(22px,2.4vw,36px);font-weight:500;letter-spacing:-.032em">All projects</h3>
+      <span style="font-size:14px;color:#5A6069">10 projects</span>
+    </div>
+    <div style="position:relative;margin-top:clamp(24px,2.6vw,40px)">
+      <sc-for list="{{ indexRows }}" as="r" hint-placeholder-count="10">
+        <a href="{{ r.href }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ leaveIndex }}" style="display:grid;grid-template-columns:{{ indexCols }};gap:12px 20px;align-items:center;padding:clamp(15px,1.6vw,20px) 0;border-top:1px solid #E4E7EA;color:#0F1113;transition:padding-left 300ms ease,color 200ms ease" style-hover="padding-left:10px;color:var(--sig,#1636C8)">
+          <span style="font-size:clamp(15px,1.3vw,18px);font-weight:500;letter-spacing:-.02em">{{ r.name }}</span>
+          <span style="font-size:14px;color:#5A6069">{{ r.location }}</span>
+          <span style="font-size:14px;color:#5A6069">{{ r.type }}</span>
+        </a>
+      </sc-for>
+      <div style="border-top:1px solid #E4E7EA"></div>
+      <sc-if value="{{ indexHover }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;top:0;right:0;width:160px;pointer-events:none;z-index:6;transition:transform 460ms cubic-bezier(.72,0,.2,1);transform:{{ indexPanelY }};animation:lbFade 320ms ease both">
+          <div style="border-radius:12px;overflow:hidden;aspect-ratio:4/3">
+            <img src="{{ indexImage }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <section data-screen-label="Lite Response" ref="{{ responseRef }}" style="display:grid;grid-template-columns:{{ twoCols }};align-items:stretch">
+    <div style="padding:clamp(44px,5.5vw,96px) clamp(20px,4.5vw,88px);{{ responseLeftStyle }}">
+      <img src="assets/lite-build-logo-dark.png" alt="Lite Build" style="height:22px;width:auto;display:block" />
+      <p style="margin:clamp(18px,2vw,30px) 0 0;font-size:clamp(21px,2.4vw,34px);font-weight:500;letter-spacing:-.028em;line-height:1.22;max-width:22ch">Construction, refurbishment and reinstatement.</p>
+      <p style="margin:16px 0 0;font-size:clamp(14px,1.05vw,16px);line-height:1.62;color:#4A4F56;max-width:42ch">Planned and insurance-led building work, managed from first inspection to completed handover.</p>
+    </div>
+    <div style="background:var(--sig,#1636C8);color:#FFFFFF;padding:clamp(44px,5.5vw,96px) clamp(20px,4.5vw,88px);display:flex;flex-direction:column;{{ responseRightStyle }}">
+      <div style="font-size:clamp(17px,1.5vw,21px);font-weight:600;letter-spacing:-.02em">Lite Response</div>
+      <p style="margin:clamp(18px,2vw,30px) 0 0;font-size:clamp(21px,2.4vw,34px);font-weight:500;letter-spacing:-.028em;line-height:1.22;max-width:24ch">Specialist response, drying, decontamination and cleaning.</p>
+      <p style="margin:16px 0 0;font-size:clamp(14px,1.05vw,16px);line-height:1.62;color:rgba(255,255,255,.82);max-width:42ch">A separate company, working alongside Lite Build on specialist restoration.</p>
+      <div style="margin-top:auto;padding-top:clamp(28px,3.4vw,52px);{{ responseCtaStyle }}">
+        <a href="https://literesponse.co.uk/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;font-size:15px;letter-spacing:-.015em;padding:15px 26px;background:#FFFFFF;color:#1636C8;border-radius:8px;transition:transform 220ms ease,opacity 220ms ease" style-hover="opacity:.9;transform:translateY(-2px);color:#1636C8">Visit Lite Response <span style="font-size:13px">&#8599;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" ref="{{ contactRef }}" data-tone="dark" data-screen-label="Contact" style="background:var(--sig,#1636C8);color:#FFFFFF;padding:clamp(72px,9vw,150px) clamp(20px,4.5vw,88px) clamp(56px,7vw,110px)">
+    <h2 style="margin:0;font-size:clamp(42px,11.4vw,218px);font-weight:600;letter-spacing:-.058em;line-height:.84;text-transform:uppercase;transition:transform 500ms cubic-bezier(.16,1,.3,1);{{ contactHeadlineStyle }}" style-hover="transform:translateX(14px)">Discuss<br />a project.</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,96px);margin-top:clamp(44px,6vw,110px);align-items:flex-start">
+      <div style="flex:1 1 480px;min-width:min(100%,300px)">
+        <sc-for list="{{ enquiries }}" as="e" hint-placeholder-count="3">
+          <a href="{{ e.href }}" style="display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.34);padding:clamp(18px,2.2vw,32px) clamp(0px,1.4vw,22px);margin:0 clamp(0px,-1.4vw,-22px);color:#FFFFFF;transition:background 260ms ease,padding-left 380ms cubic-bezier(.72,0,.2,1);--rv:0" style-hover="background:rgba(255,255,255,.12);padding-left:clamp(14px,2.4vw,36px);color:#FFFFFF;--rv:1">
+            <span style="font-size:clamp(19px,2.4vw,38px);font-weight:500;letter-spacing:-.032em;line-height:1.1">{{ e.name }}</span>
+            <span style="font-size:clamp(15px,1.6vw,24px);flex:0 0 auto;transform:translateX(calc(var(--rv,0) * 6px));transition:transform 320ms ease">&#8594;</span>
+          </a>
+        </sc-for>
+        <div style="border-top:1px solid rgba(255,255,255,.34)"></div>
+      </div>
+      <div style="flex:1 1 300px;min-width:min(100%,260px);display:flex;flex-direction:column;gap:clamp(24px,2.8vw,40px)">
+        <p style="margin:0;font-size:clamp(15px,1.15vw,18px);line-height:1.6;color:rgba(255,255,255,.86);max-width:34ch">Tell us about the property, the damage or the plans. We will come back to you with a clear next step.</p>
+        <div>
+          <div style="font-size:13.5px;color:rgba(255,255,255,.68);margin-bottom:8px">Email</div>
+          <a href="mailto:info@litebuild.co.uk" style="font-size:clamp(18px,1.9vw,28px);font-weight:500;letter-spacing:-.028em;color:#FFFFFF" style-hover="color:#FFFFFF;text-decoration:underline">info@litebuild.co.uk</a>
+        </div>
+        <div>
+          <div style="font-size:13.5px;color:rgba(255,255,255,.68);margin-bottom:8px">Telephone</div>
+          <a href="tel:07873866290" style="display:block;font-size:clamp(18px,1.9vw,28px);font-weight:500;letter-spacing:-.028em;color:#FFFFFF" style-hover="color:#FFFFFF;text-decoration:underline">07873 866290</a>
+          <a href="tel:07525024563" style="display:block;font-size:clamp(18px,1.9vw,28px);font-weight:500;letter-spacing:-.028em;color:#FFFFFF;margin-top:4px" style-hover="color:#FFFFFF;text-decoration:underline">07525 024563</a>
+        </div>
+        <sc-if value="{{ showFlags }}" hint-placeholder-val="{{ true }}">
+          <p style="margin:0;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.6)">Response times and cover levels to confirm.</p>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <footer data-tone="dark" style="background:#0F1113;color:#FFFFFF;padding:clamp(56px,7vw,100px) clamp(20px,4.5vw,88px) clamp(28px,3vw,40px)">
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(40px,6vw,88px);justify-content:space-between">
+      <div style="flex:1 1 260px;max-width:320px">
+        <img src="assets/lite-build-logo-white.png" alt="Lite Build" style="height:24px;width:auto;display:block" />
+        <p style="margin:18px 0 0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.66)">Construction, refurbishment and reinstatement.</p>
+        <div style="margin-top:24px;display:flex;flex-direction:column;gap:6px">
+          <a href="mailto:info@litebuild.co.uk" style="font-size:16px;color:#FFFFFF" style-hover="color:#8FA6FF">info@litebuild.co.uk</a>
+          <a href="tel:07873866290" style="font-size:16px;color:#FFFFFF" style-hover="color:#8FA6FF">07873 866290</a>
+          <a href="tel:07525024563" style="font-size:16px;color:#FFFFFF" style-hover="color:#8FA6FF">07525 024563</a>
+        </div>
+      </div>
+      <div style="flex:0 1 180px;display:flex;flex-direction:column;gap:12px;font-size:15px">
+        <a href="#projects" style-hover="color:#8FA6FF">Projects</a>
+        <a href="#services" style-hover="color:#8FA6FF">Services</a>
+        <a href="#about" style-hover="color:#8FA6FF">About</a>
+        <a href="#contact" style-hover="color:#8FA6FF">Contact</a>
+        <a href="https://literesponse.co.uk/" target="_blank" rel="noopener" style="color:#8FA6FF">Lite Response &#8599;</a>
+      </div>
+      <div style="flex:1 1 300px;max-width:420px">
+        <div style="font-size:13.5px;color:rgba(255,255,255,.56);margin-bottom:14px">Accreditations</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <sc-for list="{{ accreditations }}" as="a" hint-placeholder-count="6">
+            <span style="font-size:14px;letter-spacing:-.01em;color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:8px 14px">{{ a }}</span>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(44px,5.5vw,88px);font-size:12.5px;color:rgba(255,255,255,.46)">
+      <span>Lite Build Ltd &#183; United Kingdom &#183; Registered company number to confirm</span>
+      <div style="display:flex;gap:22px">
+        <a href="#top" style="color:rgba(255,255,255,.46)" style-hover="color:#8FA6FF">Privacy</a>
+        <a href="#top" style="color:rgba(255,255,255,.46)" style-hover="color:#8FA6FF">Cookies</a>
+        <a href="https://www.instagram.com/lite_build" target="_blank" rel="noopener" style="color:rgba(255,255,255,.46)" style-hover="color:#8FA6FF">Instagram</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#1636C8&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#1636C8&quot;,&quot;#0F3A6B&quot;,&quot;#1F2937&quot;,&quot;#8C3A22&quot;],&quot;section&quot;:&quot;Identity&quot;},&quot;heroImage&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Identity&quot;},&quot;introEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;},&quot;showContentFlags&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;},&quot;hideProjectText&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
+const LB_SERVICES = [
+  { num: '01', name: 'Fire & water damage reinstatement', note: 'Make-safe, strip-out and full reinstatement.', ref: 'Biffa Bins, Ashford', href: '#case-study-biffa-bins', image: 'assets/projects/hooked-2.jpg' },
+  { num: '02', name: 'Storm & impact repairs', note: 'Emergency repair and securing the building.', ref: 'Cumberland Mansions, London', href: '#case-study-cumberland-mansions', image: 'assets/projects/cumberland-3.jpg' },
+  { num: '03', name: 'Subsidence-related works', note: 'Structural repair and associated reinstatement.', ref: 'Billericay, Essex', href: '#projects', image: 'assets/projects/billericay.jpg' },
+  { num: '04', name: 'Renovations', note: 'Refurbishment, alteration and interior remodelling.', ref: 'Hammersmith, London', href: '#case-study-hammersmith', image: 'assets/projects/hammersmith-2.jpg' },
+  { num: '05', name: 'Extensions', note: 'Single and multi-storey extensions.', ref: 'Biffa Bins, Ashford', href: '#case-study-biffa-bins', image: 'assets/projects/biffa-2.jpg' },
+  { num: '06', name: 'New-build projects', note: 'New-build residential and commercial work.', ref: 'Enfield, London', href: '#projects', image: 'assets/projects/enfield.jpg' }
+];
+
+
+const LB_INDEX = [
+  { name: 'Biffa Bins', location: 'Ashford, Kent', type: 'Commercial reinstatement', image: 'assets/projects/biffa-hero.jpg', href: '#case-study-biffa-bins' },
+  { name: 'Cumberland Mansions', location: 'West Hampstead, London', type: 'Residential refurbishment', image: 'assets/projects/cumberland-hero.jpg', href: '#case-study-cumberland-mansions' },
+  { name: 'Hammersmith', location: 'Hammersmith, London', type: 'Residential refurbishment', image: 'assets/projects/hammersmith-hero.jpg', href: '#case-study-hammersmith' },
+  { name: 'Hayes', location: 'Hayes, London', type: 'Residential reinstatement', image: 'assets/projects/hayes-hero.jpg', href: '#case-study-hayes' },
+  { name: 'Hooked Fish and Chips', location: 'West Drayton, London', type: 'Commercial reinstatement', image: 'assets/projects/hooked-hero.jpg', href: '#case-study-hooked-fish-and-chips' },
+  { name: 'Billericay', location: 'Billericay, Essex', type: 'Total rebuild following subsidence damage', image: 'assets/projects/billericay.jpg', href: '#' },
+  { name: 'Pimlico Flats', location: 'Pimlico, London', type: '', image: 'assets/projects/pimlico.jpg', href: '#' },
+  { name: 'Floatworks', location: '', type: '', image: 'assets/projects/floatworks.jpg', href: '#' },
+  { name: 'Enfield', location: 'Enfield, London', type: '', image: 'assets/projects/enfield.jpg', href: '#' },
+  { name: 'Erith', location: 'Erith, London', type: '', image: 'assets/projects/erith.jpg', href: '#' }
+];
+
+const LB_CREDS = [
+  { num: '01', name: 'Quality', line: 'Delivered to a consistently high standard, with project oversight at every stage.' },
+  { num: '02', name: 'Safety', line: 'Work carried out safely and efficiently on every site.' },
+  { num: '03', name: 'Project management', line: 'Each project planned, coordinated and professionally managed throughout.' },
+  { num: '04', name: 'Collaborative team', line: 'A growing team, skilled tradespeople and trusted specialist subcontractors.' },
+  { num: '05', name: 'Sector experience', line: 'Residential, social housing, commercial and industrial property.' }
+];
+
+const LB_ENQUIRIES = [
+  { name: 'Construction & refurbishment', href: 'mailto:info@litebuild.co.uk?subject=Construction%20%2F%20refurbishment%20enquiry' },
+  { name: 'Insurance & reinstatement', href: 'mailto:info@litebuild.co.uk?subject=Insurance%20%2F%20reinstatement%20enquiry' },
+  { name: 'General enquiries', href: 'mailto:info@litebuild.co.uk' }
+];
+
+const LB_ACCRED = ['ECS', 'CHAS', 'PQS / SSIP', 'City & Guilds', 'SMSTS', 'Dewpoint TechDEW'];
+
+const LB_HERO_DEFAULT = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=80';
+
+const LB_MENU = [
+  { name: 'Projects', href: '#projects' },
+  { name: 'Services', href: '#services' },
+  { name: 'About', href: '#about' },
+  { name: 'Contact', href: '#contact' }
+];
+
+class Component extends DCLogic {
+  state = { introUp: false, introMounted: true, svc: 0, svcTop: 0, proj: -1, projTop: 0, navDark: true, menuOpen: false, menuAnimReady: false, narrow: false, mid: false, scrolled: false, revealed: { about: false, projects: false, services: false, delivery: false, response: false, contact: false } };
+
+  heroImgRef = React.createRef();
+  aboutRef = React.createRef();
+  projectsRef = React.createRef();
+  servicesRef = React.createRef();
+  deliveryRef = React.createRef();
+  responseRef = React.createRef();
+  contactRef = React.createRef();
+
+  _services = LB_SERVICES.map((s, i) => ({
+    ...s,
+    enter: (e) => {
+      const el = e && e.currentTarget;
+      const top = el ? el.offsetTop + el.offsetHeight / 2 - 105 : 0;
+      if (this.state.svc !== i || this.state.svcTop !== top) this.setState({ svc: i, svcTop: top });
+    }
+  }));
+
+  _indexRows = LB_INDEX.map((p, i) => ({
+    ...p,
+    enter: (e) => {
+      const el = e && e.currentTarget;
+      const top = el ? el.offsetTop + el.offsetHeight / 2 - 60 : 0;
+      if (this.state.proj !== i || this.state.projTop !== top) this.setState({ proj: i, projTop: top });
+    }
+  }));
+
+  _leaveSvc = () => { if (this.state.svc !== -1) this.setState({ svc: -1 }); };
+  _leaveIndex = () => { if (this.state.proj !== -1) this.setState({ proj: -1 }); };
+  _toggleMenu = () => {
+    if (this.state.menuOpen) {
+      this.setState({ menuOpen: false, menuAnimReady: false });
+    } else {
+      this.setState({ menuOpen: true });
+      requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ menuAnimReady: true })));
+    }
+  };
+
+  _applyHero() {
+    const src = this.props.heroImage || LB_HERO_DEFAULT;
+    if (this.heroImgRef.current && src && this.heroImgRef.current.getAttribute('src') !== src) {
+      this.heroImgRef.current.src = src;
+    }
+  }
+
+  componentDidUpdate() { this._applyHero(); }
+
+  componentDidMount() {
+    this._applyHero();
+    this._sync = () => {
+      const n = window.innerWidth < 900;
+      const m = window.innerWidth < 1180;
+      if (n !== this.state.narrow || m !== this.state.mid) this.setState({ narrow: n, mid: m });
+    };
+    this._sync();
+    this._onResize = () => { this._sync(); if (this._measure) this._measure(); };
+    window.addEventListener('resize', this._onResize);
+
+    const seen = (() => { try { return sessionStorage.getItem('lb-intro-seen') === '1'; } catch (e) { return false; } })();
+    if (this.props.introEnabled === false || seen) {
+      this.setState({ introMounted: false });
+    } else {
+      this._t1 = setTimeout(() => this.setState({ introUp: true }), 1300);
+      this._t2 = setTimeout(() => {
+        this.setState({ introMounted: false });
+        try { sessionStorage.setItem('lb-intro-seen', '1'); } catch (e) {}
+      }, 2500);
+    }
+
+    this._bands = [];
+    this._measure = () => {
+      this._bands = Array.from(document.querySelectorAll('[data-tone="dark"]')).map(el => {
+        const r = el.getBoundingClientRect();
+        const top = r.top + window.scrollY;
+        return [top, top + r.height];
+      });
+    };
+    this._ticking = false;
+    this._onScroll = () => {
+      if (this._ticking) return;
+      this._ticking = true;
+      requestAnimationFrame(() => {
+        this._ticking = false;
+        const y = window.scrollY + 52;
+        let dark = false;
+        for (const b of this._bands) { if (y >= b[0] && y < b[1]) { dark = true; break; } }
+        const scrolled = window.scrollY > 24;
+        if (dark !== this.state.navDark || scrolled !== this.state.scrolled) this.setState({ navDark: dark, scrolled });
+      });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._mt = setTimeout(() => { this._measure(); this._onScroll(); }, 350);
+
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealKeys = [['about', this.aboutRef], ['projects', this.projectsRef], ['services', this.servicesRef], ['delivery', this.deliveryRef], ['response', this.responseRef], ['contact', this.contactRef]];
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      this.setState({ revealed: { about: true, projects: true, services: true, delivery: true, response: true, contact: true } });
+    } else {
+      this._io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const hit = revealKeys.find(([, ref]) => ref.current === entry.target);
+            if (hit) {
+              this.setState((s) => ({ revealed: { ...s.revealed, [hit[0]]: true } }));
+              this._io.unobserve(entry.target);
+            }
+          }
+        });
+      }, { threshold: 0.18 });
+      revealKeys.forEach(([, ref]) => { if (ref.current) this._io.observe(ref.current); });
+    }
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this._t1); clearTimeout(this._t2); clearTimeout(this._mt);
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('resize', this._onResize);
+    if (this._io) this._io.disconnect();
+  }
+
+  renderVals() {
+    const dark = this.state.navDark;
+    const narrow = this.state.narrow;
+    const mid = this.state.mid;
+    const svc = LB_SERVICES[Math.max(0, this.state.svc)];
+    const revealed = this.state.revealed;
+    const ease = 'cubic-bezier(.16,1,.3,1)';
+
+    return {
+      sig: this.props.accentColor || '#1636C8',
+      heroImgRef: this.heroImgRef,
+      showFlags: this.props.showContentFlags !== false,
+      showProjText: this.props.hideProjectText !== true,
+      logoDark: dark,
+      logoLight: !dark,
+      introMounted: this.state.introMounted,
+      introTransform: this.state.introUp ? 'translateY(-100%)' : 'translateY(0)',
+      navColor: dark ? '#FFFFFF' : '#0F1113',
+      navBg: dark ? 'rgba(10,11,13,0.34)' : 'rgba(255,255,255,0.92)',
+      navLinkAlt: dark ? '#FFFFFF' : (this.props.accentColor || '#1636C8'),
+      navLinksDisplay: narrow ? 'none' : 'flex',
+      menuBtnDisplay: narrow ? 'block' : 'none',
+      menuOpen: this.state.menuOpen,
+      toggleMenu: this._toggleMenu,
+      headerPad: this.state.scrolled ? '12px clamp(20px,4.5vw,88px)' : '20px clamp(20px,4.5vw,88px)',
+      burgerLine1Style: this.state.menuOpen ? 'transform:rotate(45deg);transition:transform 320ms ease' : 'transform:translateY(-4px);transition:transform 320ms ease',
+      burgerLine2Style: this.state.menuOpen ? 'transform:rotate(-45deg);transition:transform 320ms ease' : 'transform:translateY(4px);transition:transform 320ms ease',
+      menuDirection: narrow ? 'column' : 'row',
+      menuAlign: narrow ? 'flex-start' : 'center',
+      menuLinks: LB_MENU.map((m, i) => ({
+        ...m,
+        style: 'font-size:clamp(38px,7.2vw,88px);font-weight:600;letter-spacing:-.045em;line-height:1.05;color:#FFFFFF;' +
+          (this.state.menuAnimReady ? ('opacity:1;transform:translateY(0);transition:opacity 560ms ease ' + (i * 70) + 'ms,transform 620ms ' + ease + ' ' + (i * 70) + 'ms') : 'opacity:0;transform:translateY(22px)')
+      })),
+      menuAsideStyle: this.state.menuAnimReady ? ('opacity:1;transform:translateY(0);transition:opacity 600ms ease 260ms,transform 600ms ' + ease + ' 260ms') : 'opacity:0;transform:translateY(16px)',
+
+      aboutRef: this.aboutRef,
+      projectsRef: this.projectsRef,
+      servicesRef: this.servicesRef,
+      deliveryRef: this.deliveryRef,
+      responseRef: this.responseRef,
+      contactRef: this.contactRef,
+      aboutImgWrapStyle: revealed.about ? ('clip-path:inset(0 0 0% 0);transition:clip-path 1100ms ' + ease) : 'clip-path:inset(0 0 100% 0)',
+      aboutHeadlineStyle: revealed.about ? ('opacity:1;transform:translateY(0);transition:opacity 700ms ease,transform 700ms ' + ease) : 'opacity:0;transform:translateY(18px)',
+      aboutSubStyle: revealed.about ? ('opacity:1;transform:translateY(0);transition:opacity 700ms ease 150ms,transform 700ms ' + ease + ' 150ms') : 'opacity:0;transform:translateY(18px)',
+      aboutPanelStyle: revealed.about ? ('opacity:1;transform:translateY(0);transition:opacity 900ms ease 220ms,transform 900ms ' + ease + ' 220ms') : 'opacity:0;transform:translateY(26px)',
+      projectsHeaderStyle: revealed.projects ? ('opacity:1;transform:translateY(0);transition:opacity 700ms ease,transform 760ms ' + ease) : 'opacity:0;transform:translateY(22px)',
+      projectHeroRevealStyle: revealed.projects ? ('clip-path:inset(0 0 0 0);transform:scale(1);transition:clip-path 1000ms ' + ease + ' 120ms,transform 1100ms ' + ease + ' 120ms') : 'clip-path:inset(0 0 100% 0);transform:scale(.985)',
+      projectPairRevealStyle: revealed.projects ? ('opacity:1;transform:translateY(0);transition:opacity 800ms ease 280ms,transform 900ms ' + ease + ' 280ms') : 'opacity:0;transform:translateY(28px)',
+      servicesHeaderStyle: revealed.services ? ('opacity:1;transform:translateY(0);transition:opacity 700ms ease,transform 760ms ' + ease) : 'opacity:0;transform:translateY(20px)',
+      deliveryHeadlineStyle: revealed.delivery ? ('opacity:1;transform:translateY(0);transition:opacity 700ms ease,transform 700ms ' + ease) : 'opacity:0;transform:translateY(18px)',
+      deliveryImgStyle: revealed.delivery ? ('opacity:1;transform:translateY(0);transition:opacity 800ms ease 150ms,transform 800ms ' + ease + ' 150ms') : 'opacity:0;transform:translateY(22px)',
+      responseLeftStyle: revealed.response ? ('opacity:1;transform:translateX(0);transition:opacity 700ms ease,transform 800ms ' + ease) : 'opacity:0;transform:translateX(-20px)',
+      responseRightStyle: revealed.response ? ('opacity:1;clip-path:inset(0 0 0 0);transition:opacity 500ms ease 80ms,clip-path 1000ms ' + ease + ' 80ms') : 'opacity:.4;clip-path:inset(0 0 0 100%)',
+      responseCtaStyle: revealed.response ? ('opacity:1;transform:translateY(0);transition:opacity 600ms ease 520ms,transform 600ms ' + ease + ' 520ms') : 'opacity:0;transform:translateY(14px)',
+      contactHeadlineStyle: revealed.contact ? ('opacity:1;transform:translateY(0);transition:opacity 700ms ease,transform 900ms ' + ease) : 'opacity:0;transform:translateY(34px)',
+
+      heroProjRatio: narrow ? '4/3' : '16/8',
+      pairCols: narrow ? '1fr' : 'repeat(2,minmax(0,1fr))',
+      credCols: mid ? '1fr' : 'repeat(2,minmax(0,1fr))',
+      twoCols: narrow ? '1fr' : 'repeat(2,minmax(0,1fr))',
+      indexCols: narrow ? '1fr' : 'minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr)',
+
+      services: this._services,
+      leaveSvc: this._leaveSvc,
+      svcHover: !narrow,
+      svcTop: 'translateY(' + Math.max(0, this.state.svcTop) + 'px)',
+      svcRotate: ['-2deg','1.4deg','-1deg','1.8deg','-1.4deg','1deg'][Math.max(0, this.state.svc)],
+      svcNote: svc.note,
+      svcImage: svc.image,
+      svcGutter: narrow ? '0px' : '340px',
+      svcRefDisplay: mid ? 'none' : 'block',
+
+      indexRows: this._indexRows,
+      leaveIndex: this._leaveIndex,
+      indexHover: this.state.proj >= 0 && !narrow,
+      indexPanelY: 'translateY(' + Math.max(0, this.state.projTop) + 'px)',
+      indexImage: LB_INDEX[Math.max(0, this.state.proj)].image,
+
+      credsList: LB_CREDS.map((c, i) => ({
+        ...c,
+        style: revealed.delivery
+          ? ('opacity:1;transform:translateY(0);transition:opacity 650ms ease ' + (150 + i * 90) + 'ms,transform 650ms ' + ease + ' ' + (150 + i * 90) + 'ms')
+          : 'opacity:0;transform:translateY(16px)'
+      })),
+      enquiries: LB_ENQUIRIES,
+      accreditations: LB_ACCRED
+    };
+  }
+}
+</script>
+</body>
+</html>
